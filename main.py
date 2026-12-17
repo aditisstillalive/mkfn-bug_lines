@@ -15,7 +15,8 @@ CAP = 200
 # Eight drafts, each a different angle. (angle, subject line)
 CANDIDATES = [
     # Pass 2: "glitch:" makes it a ticket that blames the GPS, so the reporter never noticed it was them.
-    ("ignored instruction, distance", "GPS glitch: keeps saying 'make a U-turn' all the way from Ohio to Nevada"),
+    # Review 66510255: "Bug:" prefix and a short location kicker.
+    ("ignored instruction, distance", "Bug: GPS has said 'make a U-turn' nonstop since Ohio. I'm in Nevada now."),
     ("face unlock", "Face ID stopped recognizing me right after I shaved off my eyebrows for a bet"),
     ("alarm AM/PM", "Alarm app failed to wake me for my 6:40 flight, which I set for 6:40 PM"),
     ("budget app", "Budgeting app says I'm broke, must be a glitch, I only bought what was on sale"),
@@ -36,7 +37,8 @@ def main() -> None:
     for angle, line in CANDIDATES:
         print(f"{len(line):4d} {'ok ' if gate_ok(line) else 'BAD'} {angle}: {line}", file=sys.stderr)
     line = CANDIDATES[PICK][1]
-    assert gate_ok(line), "picked line fails the gate"
+    if not gate_ok(line):
+        sys.exit(f"picked line fails the gate ({len(line)} chars, cap {CAP})")
     out_dir = os.environ.get("ENTRY_OUT_DIR", "/output")  # local runs point this elsewhere
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
