@@ -15,8 +15,8 @@ CAP = 200
 # Eight drafts, each a different angle. (angle, subject line)
 CANDIDATES = [
     # Pass 2: "glitch:" makes it a ticket that blames the GPS, so the reporter never noticed it was them.
-    # Review 66510255: "Bug:" prefix and a short location kicker.
-    ("ignored instruction, distance", "Bug: GPS has said 'make a U-turn' nonstop since Ohio. I'm in Nevada now."),
+    # Review 66510255: "Bug:" prefix; kept to one sentence (the brief rules out a second), turn on "to Nevada".
+    ("ignored instruction, distance", "Bug: GPS has said 'make a U-turn' nonstop from Ohio to Nevada."),
     ("face unlock", "Face ID stopped recognizing me right after I shaved off my eyebrows for a bet"),
     ("alarm AM/PM", "Alarm app failed to wake me for my 6:40 flight, which I set for 6:40 PM"),
     ("budget app", "Budgeting app says I'm broke, must be a glitch, I only bought what was on sale"),
